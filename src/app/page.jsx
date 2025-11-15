@@ -19,7 +19,7 @@ export default function TeraPeek() {
     const savedTheme = localStorage.getItem('theme');
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     const shouldUseDarkMode = savedTheme === 'dark' || (!savedTheme && prefersDark);
-    
+
     setIsDarkMode(shouldUseDarkMode);
     if (shouldUseDarkMode) {
       document.documentElement.classList.add('dark');
@@ -79,7 +79,7 @@ export default function TeraPeek() {
     }
     if (id && id !== trimmed) setVideoId(id);
 
-    const apiUrl = `https://teraboxdownloderapi.revangeapi.workers.dev/?url=https://terabox.com/s/${encodeURIComponent(
+    const apiUrl = `https://my-noor-queen-api.woodmirror.workers.dev/?url=https://terabox.com/s/${encodeURIComponent(
       id
     )}`;
 
@@ -90,7 +90,7 @@ export default function TeraPeek() {
       const json = await res.json();
 
       if (!json || typeof json !== "object") throw new Error("Malformed API response.");
-      if (!json.directlink) throw new Error("No direct link found in response.");
+      if (!json.download_link) throw new Error("No direct link found in response.");
 
       setData(json);
     } catch (err) {
@@ -166,7 +166,7 @@ export default function TeraPeek() {
             <a href="#how" className="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-neutral-200 hover:bg-neutral-300 dark:bg-neutral-700 dark:hover:bg-neutral-600 transition text-sm">
               <HelpCircle size={16}/> Help
             </a>
-            <a href="https://github.com/saahiyo/tera-peek" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-neutral-200 hover:bg-neutral-300 dark:bg-neutral-700 dark:hover:bg-neutral-600 transition text-sm">
+            <a href="https://t.me/Hackverce" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-neutral-200 hover:bg-neutral-300 dark:bg-neutral-700 dark:hover:bg-neutral-600 transition text-sm">
               <Github size={16}/> Repo
             </a>
           </nav>
@@ -211,8 +211,8 @@ export default function TeraPeek() {
                     <a href="#how" className="flex items-center gap-2 px-4 py-2 hover:bg-neutral-100 dark:hover:bg-neutral-700 text-sm">
                       <HelpCircle size={16} /> Help
                     </a>
-                    <a href="https://github.com/saahiyo/tera-peek" target="_blank" rel="noreferrer" className="flex items-center gap-2 px-4 py-2 hover:bg-neutral-100 dark:hover:bg-neutral-700 text-sm">
-                      <Github size={16} /> Repo
+                    <a href="https://t.me/Hackverce" target="_blank" rel="noreferrer" className="flex items-center gap-2 px-4 py-2 hover:bg-neutral-100 dark:hover:bg-neutral-700 text-sm">
+                      <Github size={16} /> Join
                     </a>
                   </motion.div>
                 </>
@@ -275,7 +275,7 @@ export default function TeraPeek() {
                 <div className="rounded-xl overflow-hidden bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 shadow-sm w-full aspect-video max-h-[320px]">
                   {data.thumb ? (
                     <img
-                      src={data.thumb}
+                      src={data.thumbnail}
                       alt={data.file_name}
                       className="w-full h-full object-contain"
                       loading="lazy"
@@ -289,7 +289,7 @@ export default function TeraPeek() {
                 {/* Actions */}
                 <div className="flex flex-col sm:flex-row gap-3">
                   <a
-                    href={data.directlink}
+                    href={data.download_link}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-700 transition w-full sm:w-auto"
@@ -297,7 +297,7 @@ export default function TeraPeek() {
                     <Link2 size={16} /> Open Link
                   </a>
                   <a
-                    href={data.directlink}
+                    href={data.download_link}
                     download
                     className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-green-600 hover:bg-green-700 transition text-white w-full sm:w-auto"
                   >
@@ -351,3 +351,4 @@ export default function TeraPeek() {
     </div>
   );
 }
+
