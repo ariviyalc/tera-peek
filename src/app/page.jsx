@@ -273,7 +273,7 @@ export default function TeraPeek() {
               <div className="space-y-6">
                 {/* Thumbnail */}
                 <div className="rounded-xl overflow-hidden bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 shadow-sm w-full aspect-video max-h-[320px]">
-                  {data.thumb ? (
+                  {data.thumbnail ? (
                     <img
                       src={data.thumbnail}
                       alt={data.file_name}
@@ -316,15 +316,15 @@ export default function TeraPeek() {
                     </div>
                     <div className="p-3 rounded-lg bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 shadow-sm">
                       <span className="text-neutral-400">Size</span>
-                      <div className="mt-1 font-medium">{data.size || humanFileSize(data.sizebytes)}</div>
+                      <div className="mt-1 font-medium">{data.file_size || humanFileSize(data.size_bytes)}</div>
                     </div>
                     <div className="p-3 rounded-lg bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 shadow-sm">
                       <span className="text-neutral-400">Size (bytes)</span>
-                      <div className="mt-1 font-medium">{data.sizebytes ?? "-"}</div>
+                      <div className="mt-1 font-medium">{data.size_bytes ?? "-"}</div>
                     </div>
                     <div className="p-3 rounded-lg bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 shadow-sm break-words col-span-1 sm:col-span-2">
                       <span className="text-neutral-400">Thumbnail</span>
-                      <div className="mt-1 font-medium">{data.thumb ?? "-"}</div>
+                      <div className="mt-1 font-medium">{data.thumbnail ?? "-"}</div>
                     </div>
                   </div>
 
